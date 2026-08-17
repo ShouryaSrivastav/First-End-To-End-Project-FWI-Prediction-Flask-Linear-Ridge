@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>ML Prediction App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #dfe6ed);
+            min-height: 100vh;
+            margin: 0;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            width: 250px;
+            padding: 12px;
+            margin: 8px;
+            border: none;
+            border-radius: 8px;
+
+            background-color: #007bff;
+            color: white;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        a:nth-of-type(2) button {
+            background-color: #28a745;
+        }
+
+        a:nth-of-type(2) button:hover {
+            background-color: #1e7e34;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Machine Learning Prediction App</h1>
+
+        <p>Select a model:</p>
+
+        <a href="{{url_for('linear')}}">
+            <button>Linear Regression</button>
+        </a>
+
+        <br><br>
+
+        <a href="{{url_for('ridge')}}">
+            <button>Ridge Regression</button>
+        </a>
+
+        <br><br>
+
+    </div>
+
+</body>
+
+</html>

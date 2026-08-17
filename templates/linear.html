@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FWI Prediction - Linear Regression</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #dfe6ed);
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .range {
+            font-size: 12px;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 7px;
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .prediction {
+            margin-top: 25px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 7px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #007bff;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>FWI Prediction</h1>
+
+    <p class="description">
+        Linear Regression Model
+    </p>
+
+    <form action="{{url_for('linear')}}" method="POST">
+
+        <!-- Temperature -->
+
+        <div class="form-group">
+
+            <label>
+                Temperature (°C) — Range: 0 to 50
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                name="Temperature"
+                min="0"
+                max="50"
+                required
+            >
+
+        </div>
+
+
+        <!-- Relative Humidity -->
+
+        <div class="form-group">
+
+            <label>
+                Relative Humidity (RH) (%) — Range: 0 to 90
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                name="RH"
+                min="0"
+                max="90"
+                required
+            >
+
+        </div>
+
+
+        <!-- Wind Speed -->
+
+        <div class="form-group">
+
+            <label>
+                Wind Speed (Ws) — Range: 0 to 60
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                name="Ws"
+                min="0"
+                max="60"
+                required
+            >
+
+        </div>
+
+
+        <!-- Rain -->
+
+        <div class="form-group">
+
+            <label>
+                Rain — Range: 0 to 30
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                name="Rain"
+                min="0"
+                max="30"
+                required
+            >
+
+        </div>
+
+
+        <!-- FFMC -->
+
+        <div class="form-group">
+
+            <label>
+                FFMC — Range: 0 to 100
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                name="FFMC"
+                min="0"
+                max="100"
+                required
+            >
+
+        </div>
+
+
+        <!-- DMC -->
+
+        <div class="form-group">
+
+            <label>
+                DMC — Range: 0 to 100
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                name="DMC"
+                min="0"
+                max="100"
+                required
+            >
+
+        </div>
+
+
+        <!-- ISI -->
+
+        <div class="form-group">
+
+            <label>
+                ISI — Range: 0 to 50
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                name="ISI"
+                min="0"
+                max="50"
+                required
+            >
+
+        </div>
+
+
+        <!-- Classes -->
+
+        <div class="form-group">
+
+            <label>
+                Classes — Select: 0 or 1
+            </label>
+
+            <select name="Classes" required>
+
+                <option value="">Select Class</option>
+
+                <option value="0">0</option>
+
+                <option value="1">1</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Region -->
+
+        <div class="form-group">
+
+            <label>
+                Region — Select: 0 or 1
+            </label>
+
+            <select name="Region" required>
+
+                <option value="">Select Region</option>
+
+                <option value="0">0</option>
+
+                <option value="1">1</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Submit -->
+
+        <button type="submit">
+            Predict FWI
+        </button>
+
+    </form>
+
+
+    <a class="back" href="{{url_for('index')}}">
+        ← Back to Home
+    </a>
+
+</div>
+
+</body>
+
+</html>
